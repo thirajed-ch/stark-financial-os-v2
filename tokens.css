@@ -1,0 +1,67 @@
+/* STARK 3.0 Design A — Minimal Premium
+   Foundation only. Not linked to the live app until integration is reviewed. */
+:root {
+  color-scheme: light;
+  --stark-graphite: #171B24;
+  --stark-graphite-soft: #252C38;
+  --stark-ivory: #F5F6F3;
+  --stark-surface: #FFFFFF;
+  --stark-emerald: #20B486;
+  --stark-expense: #D96B70;
+  --stark-info: #6688D8;
+  --stark-ink: #202630;
+  --stark-muted: #858D98;
+  --stark-line: #E7EAE6;
+  --stark-positive-soft: #EAF6F1;
+  --stark-negative-soft: #FBEFF0;
+  --stark-info-soft: #EEF2FC;
+  --stark-radius-card: 18px;
+  --stark-radius-control: 12px;
+  --stark-shadow-card: 0 5px 20px rgba(25,34,45,.045);
+  --stark-space-1: 4px;
+  --stark-space-2: 8px;
+  --stark-space-3: 12px;
+  --stark-space-4: 16px;
+  --stark-space-5: 20px;
+  --stark-space-6: 24px;
+  --stark-touch-target: 44px;
+}
+.stark-app {
+  min-height: 100dvh;
+  color: var(--stark-ink);
+  background: var(--stark-ivory);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.stark-card {
+  min-width: 0;
+  padding: var(--stark-space-4);
+  border: 1px solid var(--stark-line);
+  border-radius: var(--stark-radius-card);
+  background: var(--stark-surface);
+  box-shadow: var(--stark-shadow-card);
+}
+.stark-button {
+  min-width: var(--stark-touch-target);
+  min-height: var(--stark-touch-target);
+  padding: 0 var(--stark-space-4);
+  border: 1px solid var(--stark-line);
+  border-radius: var(--stark-radius-control);
+  color: var(--stark-ink);
+  background: var(--stark-surface);
+  font: inherit;
+}
+.stark-button--primary {
+  color: #10241F;
+  border-color: var(--stark-emerald);
+  background: var(--stark-emerald);
+  font-weight: 650;
+}
+.stark-amount { font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+.stark-muted { color: var(--stark-muted); }
+.stark-positive { color: #168A68; }
+.stark-negative { color: #B84F59; }
+:focus-visible { outline: 3px solid rgba(32,180,134,.45); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
