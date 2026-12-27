@@ -115,6 +115,7 @@ body{background:linear-gradient(180deg,#e9eef5 0,#f4f6f9 340px);color:var(--ink)
 }
 
 </style>
+ <link rel="stylesheet" href="./stark-redesign.css">
 </head>
 <body>
 <div class="app">
@@ -357,5 +358,6 @@ function init(){
 init();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+ <script src="./stark-redesign.js" defer></script>
 </body>
 </html>
