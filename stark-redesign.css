@@ -1,0 +1,83 @@
+/* STARK V2 — Graphite / Ivory / Emerald
+   Presentation-only theme override. Does not modify accounting logic or stored data. */
+:root{
+  --navy:#171B24; --navy2:#252C38; --gold:#20B486;
+  --bg:#F5F6F3; --surface:#FFFFFF; --ink:#202630; --muted:#858D98;
+  --line:#E7EAE6; --green:#168A68; --red:#D96B70; --blue:#6688D8;
+  --softgreen:#EAF6F1; --softred:#FBEFF0; --softblue:#EEF2FC;
+  --softgold:#EAF6F1; --shadow:0 5px 20px rgba(25,34,45,.045);
+}
+html,body{background:var(--bg);color:var(--ink)}
+body{background:var(--bg);-webkit-font-smoothing:antialiased}
+.header{background:var(--navy);box-shadow:none}
+.logo{background:var(--gold);color:#10241F;border:0;box-shadow:none}
+.brand small{color:#B9C2CC}
+.headbtn{background:#252C38;border-color:#39414D;color:#F5F6F3}
+.searchwrap{background:var(--navy)}
+.searchbox{border:1px solid #E7EAE6;box-shadow:none;border-radius:14px}
+.desktopnav{background:var(--surface);border-color:var(--line);box-shadow:none}
+.desktopnav button.active{background:#EAF6F1;color:#16795C;border-bottom:2px solid var(--gold)}
+.main{background:transparent}
+.title{color:var(--ink)}
+.eyebrow{color:#929AA4}
+.card,.quick,.budgetitem,.tablewrap{background:var(--surface);border-color:var(--line);box-shadow:var(--shadow)}
+.card{border-radius:18px}
+#homeMetrics>.card:first-child{
+  background:var(--navy);color:#F5F6F3;border:0;box-shadow:none;
+}
+#homeMetrics>.card:first-child:after{display:none}
+#homeMetrics>.card:first-child .metric-label,
+#homeMetrics>.card:first-child .metric-foot{color:#B9C2CC}
+#homeMetrics>.card:first-child .metric-value{color:#72D6B4}
+.metric-value{letter-spacing:-.45px}
+.green{color:var(--green)} .red{color:var(--red)} .blue{color:var(--blue)}
+.pill{background:#F0F2EF;color:#747D88}
+.quick{border-radius:15px;box-shadow:none}
+.quickicon{background:#FBEFF0;color:var(--red);border-radius:12px}
+.quick.income .quickicon{background:var(--softgreen);color:var(--green)}
+.quick.payment .quickicon{background:var(--softblue);color:var(--blue)}
+.quick.invest .quickicon{background:#F0F2EF;color:#596574}
+.btn{border-color:var(--line);border-radius:11px;box-shadow:none}
+.btn.primary,.bottomnav .plus{background:var(--navy);border-color:var(--navy);box-shadow:none}
+.btn.gold{background:var(--softgreen);border-color:#CDEBDD;color:#16795C}
+.iconbtn{border-color:var(--line);border-radius:11px}
+.txicon{background:var(--softred);color:var(--red);border-radius:12px}
+.txicon.inc{background:var(--softgreen);color:var(--green)}
+.txicon.pay{background:var(--softblue);color:var(--blue)}
+.txicon.inv{background:#F0F2EF;color:#596574}
+.bar{background:#EEF0ED}
+.bar i{background:var(--gold)}
+.bar i.over{background:var(--red)}
+.chartbars i{background:#C8CFD5}
+.chartbars i.gold{background:var(--gold)}
+.field input,.field select,.budgetinput,.picker select,.picker input{
+  border-color:var(--line);border-radius:11px;background:#fff
+}
+.field input:focus,.field select:focus{outline:2px solid #C9EBDD;border-color:#79C9AA}
+th{background:#F2F4F1;color:#69737E}
+.notice{background:#EFF7F3;color:#39745F;border-color:#DCEFE6}
+.alert{background:#FFF5F5;color:#A6535A;border-color:#F2DEDF}
+.modal{border-radius:22px}
+.amountbox{background:#F2F4F1;border-color:var(--line)}
+.typepick button.active{background:var(--softgreen);color:#16795C;border-color:#BDE5D4}
+.bottomnav{background:rgba(255,255,255,.94);border-color:var(--line);box-shadow:0 -4px 18px rgba(25,34,45,.04)}
+.bottomnav button{color:#8A929C}
+.bottomnav button.active{color:#16795C}
+.bottomnav .plus{border-radius:15px}
+.toast{background:var(--navy)}
+/* Unified icon sizing */
+.stark-svg{width:20px;height:20px;display:block;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottomnav .stark-svg{width:21px;height:21px;margin:0 auto 3px}
+.quickicon .stark-svg{width:19px;height:19px}
+.txicon .stark-svg{width:19px;height:19px}
+.headbtn .stark-svg{width:16px;height:16px;display:inline-block;vertical-align:-3px;margin-right:5px}
+@media(max-width:759px){
+  .header{padding-left:15px;padding-right:15px}
+  .main{padding:15px 13px}
+  .card{border-radius:17px;padding:14px}
+  .quick{min-height:68px}
+  .bottomnav{min-height:66px}
+}
+@media(prefers-color-scheme:dark){
+  /* Keep a deliberate light premium canvas; dark appearance can be added as a separate tested mode. */
+}
