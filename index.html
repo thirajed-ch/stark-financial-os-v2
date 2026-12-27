@@ -202,7 +202,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const attr=esc;
 const mk=(y,m)=>`${y}-${String(m+1).padStart(2,'0')}`;
 const uid=()=>globalThis.crypto?.randomUUID?crypto.randomUUID():`stark-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-const validDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')))return false;const d=new Date(s+'T00:00:00');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s};
+const validDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')))return false;const [y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d};
 function blankMonth(){return {incomePlan:DEFAULT_CATS.income.map(name=>({id:uid(),name,amount:''})),expensePlan:DEFAULT_CATS.expense.map(name=>({id:uid(),name,amount:'',method:'cash'})),investPlan:DEFAULT_CATS.invest.map(name=>({id:uid(),name,amount:''})),transactions:[],openingCash:null,openingCard:null,plannedCardPayment:'',note:''}}
 function emptyState(){return {version:3,settings:{baseCash:null,baseCard:null,baseCashSet:false,baseCardSet:false},months:{},assets:[],goals:[]}}
 function repairState(x){
