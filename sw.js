@@ -1,5 +1,5 @@
-const CACHE_NAME='stark-financial-os-5.0';
-const APP_FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg'];
+const CACHE_NAME='stark-financial-os-v2.1';
+const APP_FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon.svg','./stark-redesign.css','./stark-redesign.js'];
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE_NAME);
