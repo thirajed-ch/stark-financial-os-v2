@@ -3,361 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#142845">
+<meta name="theme-color" content="#171B24">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-touch-icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon.svg">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>STARK Financial OS 5.0</title>
-<style>
-:root{--navy:#142845;--navy2:#203b60;--gold:#d6b46a;--bg:#f4f6f9;--surface:#fff;--ink:#192a42;--muted:#7f8ca0;--line:#e8edf3;--green:#19845b;--red:#c14d58;--blue:#5277a8;--softgreen:#eaf5ef;--softred:#fbefef;--softblue:#eef3f9;--softgold:#f8f3e8;--shadow:0 5px 18px rgba(20,40,69,.045)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}input,select{color:var(--ink)}
-.app{max-width:1120px;min-height:100dvh;margin:auto;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-.header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(9px + env(safe-area-inset-top)) 15px 11px;box-shadow:0 3px 16px #14284520}
-.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{display:flex;align-items:center;gap:10px}.logo{width:36px;height:36px;border-radius:11px;background:#ffffff12;border:1px solid #ffffff24;color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:19px}.brand b{font-size:17px;letter-spacing:2px}.brand small{display:block;font-size:8px;letter-spacing:1.4px;color:#bac5d4;margin-top:2px}.head-actions{display:flex;gap:7px}.headbtn{background:#ffffff12;color:#fff;border:1px solid #ffffff2b;border-radius:10px;padding:8px 10px;font-size:11px}
-.searchwrap{padding:10px 14px 0;background:var(--navy)}.searchbox{display:flex;align-items:center;gap:8px;background:#fff;border-radius:13px;padding:0 12px;height:43px;color:#708098}.searchbox input{border:0;outline:0;width:100%;min-width:0;background:transparent;font-size:13px}.searchbox button{border:0;background:none;color:#65758c;font-size:17px}
-.desktopnav{display:flex;gap:5px;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;position:sticky;top:58px;z-index:18}.desktopnav button{background:transparent;border:0;border-radius:10px;padding:9px 13px;color:var(--muted);font-size:12px}.desktopnav button.active{background:#edf2f8;color:var(--navy);font-weight:800}
-.main{padding:17px}.page{display:none}.page.active{display:block}.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:3px 0 14px}.eyebrow{font-size:9px;letter-spacing:1.5px;color:var(--muted);font-weight:850}.title{font-size:23px;letter-spacing:-.45px;font-weight:800;margin:4px 0}.subtitle{font-size:11px;color:var(--muted);line-height:1.5}h2{font-size:14px;margin:0}h3{font-size:12px;margin:0 0 9px}.muted{color:var(--muted)}.small{font-size:10px}.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.picker{display:flex;align-items:center;gap:5px}.picker select,.picker input{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 9px;font-size:11px}.picker input{width:72px}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);min-width:0}.metric-label{font-size:10px;font-weight:750;color:var(--muted)}.metric-value{font-size:22px;font-weight:850;letter-spacing:-.4px;margin:7px 0 3px;white-space:nowrap}.metric-foot{font-size:9px;color:var(--muted);line-height:1.4}.green{color:var(--green)}.red{color:var(--red)}.blue{color:var(--blue)}
-.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}.section{margin-top:11px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.pill{font-size:8px;letter-spacing:.8px;color:#7b8799;background:#f2f4f7;padding:5px 7px;border-radius:20px;font-weight:800}
-.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 10px;font-size:10px;font-weight:750}.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}.btn.gold{background:var(--softgold);border-color:#eadbb7;color:#745b2d}.btn.danger{color:var(--red)}.btn.block{width:100%}.iconbtn{width:31px;height:31px;border:1px solid var(--line);background:#fff;border-radius:9px;color:var(--ink)}
-.quickgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.quick{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:13px;padding:10px 8px;min-width:0}.quickicon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--softred);color:var(--red);font-size:18px;flex:none}.quick.income .quickicon{background:var(--softgreen);color:var(--green)}.quick.payment .quickicon{background:var(--softgold);color:#8b6d35}.quick.invest .quickicon{background:var(--softblue);color:var(--blue)}.quick b{display:block;font-size:10px}.quick small{display:block;font-size:8px;color:var(--muted);margin-top:2px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:9px 0;font-size:10px}.row:last-child{border:0}.row strong{font-size:11px}.bar{height:6px;background:#edf1f5;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:20px}.bar i.over{background:var(--red)}
-.budgetline{padding:9px 0;border-bottom:1px solid var(--line)}.budgetline:last-child{border:0}.budgettop{display:flex;justify-content:space-between;gap:8px;align-items:center}.budgetname{font-size:10px;font-weight:800}.budgetnum{font-size:9px;color:var(--muted)}.budgetline .bar{margin-top:6px}
-.chart{height:125px;display:flex;gap:6px;align-items:flex-end;border-bottom:1px solid var(--line);padding:8px 2px 0}.chartcol{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.chartbars{height:100px;display:flex;align-items:flex-end;gap:2px}.chartbars i{width:7px;background:#c2ccda;border-radius:3px 3px 0 0;display:block}.chartbars i.gold{background:var(--gold)}.chartlabel{font-size:8px;color:var(--muted)}
-.txrow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.txrow:last-child{border:0}.txicon{height:32px;width:32px;border-radius:10px;display:grid;place-items:center;background:var(--softred);color:var(--red);font-size:17px}.txicon.inc{background:var(--softgreen);color:var(--green)}.txicon.pay{background:var(--softgold);color:#8b6d35}.txicon.inv{background:var(--softblue);color:var(--blue)}.txname{font-size:10px;font-weight:800}.txmeta{font-size:9px;color:var(--muted);margin-top:3px}.txamount{text-align:right;font-size:11px;font-weight:850;white-space:nowrap}.txactions{display:flex;gap:4px;margin-top:4px}
-.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:9px;color:var(--muted);font-weight:750}.field input,.field select{width:100%;min-width:0;border:1px solid #dfe5ed;border-radius:10px;background:#fff;padding:10px;font-size:12px}.field input:focus,.field select:focus{outline:2px solid #d2dce9;border-color:#91a7c7}
-.categorygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.budgetitem{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}.budgetitemhead{display:flex;gap:5px;align-items:center}.budgetitemname{flex:1;min-width:0;border:0!important;background:transparent!important;padding:4px 0!important;font-size:10px;font-weight:800}.budgetinput{width:95px;border:1px solid #dfe5ed;border-radius:8px;text-align:right;padding:7px;font-size:10px;font-weight:750}.budgetmeta{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:8px;margin:7px 0 5px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}table{width:100%;border-collapse:collapse;min-width:560px;font-size:9px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{background:#f6f8fb;color:#647188;font-weight:800}td.right,th.right{text-align:right}
-.notice{padding:9px 11px;background:#f8f4e9;color:#806b40;border:1px solid #eee2c7;border-radius:11px;font-size:9px;line-height:1.55;margin:9px 0}.alert{padding:10px 11px;border:1px solid #f0dada;background:#fff7f7;color:#98535a;border-radius:11px;font-size:10px;line-height:1.5;margin-bottom:10px}.empty{padding:20px;text-align:center;color:var(--muted);font-size:10px}
-.modalback{display:none;position:fixed;inset:0;z-index:60;background:#111d2f80;align-items:flex-end;justify-content:center;padding:9px}.modalback.show{display:flex}.modal{width:min(100%,520px);max-height:94dvh;overflow:auto;background:#fff;border-radius:21px;padding:17px;box-shadow:0 20px 60px #0003}.modalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.modalhead h2{font-size:16px}.close{font-size:22px;border:0;background:transparent;color:var(--muted)}.typepick{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:9px 0}.typepick button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:9px;padding:9px 3px;font-size:9px}.typepick button.active{background:#edf2f8;color:var(--navy);border-color:#b9c8db;font-weight:850}.amountbox{background:#f6f8fb;border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin:9px 0}.amountbox label{font-size:9px;color:var(--muted)}.amountbox input{width:100%;border:0;outline:0;background:transparent;font-size:29px;font-weight:900;padding:4px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wide{grid-column:1/-1}.modalactions{position:sticky;bottom:-17px;background:white;padding:11px 0 calc(2px + env(safe-area-inset-bottom));margin-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-around;background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:5px 5px calc(5px + env(safe-area-inset-bottom))}.bottomnav button{border:0;background:transparent;color:var(--muted);font-size:9px;padding:4px;min-width:48px}.bottomnav button b{display:block;font-size:17px;margin-bottom:2px}.bottomnav button.active{color:var(--navy);font-weight:850}.bottomnav .plus{width:42px;height:40px;background:var(--navy);color:white;border-radius:13px;font-size:22px;box-shadow:0 4px 12px #14284530}
-.toast{position:fixed;z-index:80;display:none;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--navy);color:white;border-radius:10px;padding:9px 13px;font-size:10px;white-space:nowrap;max-width:90vw}
-@media(min-width:760px){.app{padding-bottom:25px}.bottomnav{display:none}.header{position:relative}.searchwrap{padding-bottom:12px}.desktopnav{top:0}.main{padding:23px}.modalback{align-items:center}.modal{border-radius:19px}}
-@media(max-width:759px){.main{padding:12px}.header{padding-left:13px;padding-right:13px}.desktopnav{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric-value{font-size:19px}.grid2{grid-template-columns:1fr}.quickgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.categorygrid{grid-template-columns:1fr}.pagehead .title{font-size:21px}.picker input{width:65px}.card{padding:12px}.section{margin-top:9px}}
-
-/* STARK 5.0 — iPhone-first visual system. Presentation only; no accounting logic changed. */
-:root{
- --navy:#14243e;--navy2:#203b60;--gold:#d2b36d;--bg:#f3f5f8;--surface:#fff;
- --ink:#1d2b42;--muted:#7f8ba0;--line:#e7ecf2;--green:#2e805d;--red:#b95760;
- --blue:#587bb2;--softgreen:#edf6f0;--softred:#fbf0f0;--softblue:#eff3f9;
- --softgold:#f8f3e8;--shadow:0 8px 24px rgba(20,36,62,.055)
-}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{background:linear-gradient(180deg,#e9eef5 0,#f4f6f9 340px);color:var(--ink);-webkit-font-smoothing:antialiased}
-.app{max-width:1120px;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-.header{padding:calc(13px + env(safe-area-inset-top)) 17px 16px;background:linear-gradient(125deg,#12223b 0%,#1b3558 72%,#29476c 100%);box-shadow:0 12px 30px rgba(16,31,56,.16)}
-.headrow{min-height:48px;gap:12px}
-.brand{gap:11px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#f0d38c,#b18d45);border:0;color:#14243e;box-shadow:0 5px 14px #0002;font-size:22px}
-.brand b{font-size:19px;letter-spacing:2.6px}.brand small{font-size:9px;letter-spacing:2px;color:#c6d0df}
-.head-actions{gap:7px}.headbtn{border:1px solid #ffffff30;background:#ffffff12;border-radius:13px;padding:10px 13px;color:#f5f7fb;font-size:11px}
-.desktopnav{background:#fff;border-bottom:1px solid var(--line);padding:7px 16px;top:70px;box-shadow:0 4px 14px #14284508}
-.desktopnav button{padding:12px 15px;font-size:11px;border-radius:11px}
-.desktopnav button.active{background:#f6f2e8;color:var(--navy);border-bottom:2px solid var(--gold)}
-.main{padding:20px 18px}
-.pagehead{align-items:flex-end;margin:5px 0 17px;gap:12px}
-.eyebrow{font-size:9px;letter-spacing:2px;color:#8b97aa;font-weight:900}
-.title{font-size:27px;letter-spacing:-.65px;font-weight:850;color:#17263d;margin:5px 0}
-.subtitle{font-size:11px;line-height:1.6;color:#8793a6}
-.picker{gap:6px}.picker select,.picker input,.iconbtn{border:1px solid #e1e7ef;background:#fff;border-radius:12px;min-height:42px;padding:8px 11px;font-size:12px}
-.cards{gap:11px}.card{border:1px solid #e8edf3;border-radius:20px;background:#fff;padding:17px;box-shadow:var(--shadow)}
-.metric-label{font-size:10px;font-weight:800;color:#8290a5}
-.metric-value{font-size:25px;font-weight:900;letter-spacing:-.7px;margin:8px 0 4px}
-.metric-foot{font-size:10px;color:#8a96a8}
-#homeMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#homeMetrics>.card:first-child{grid-column:1/-1;background:linear-gradient(125deg,#142844,#23466d);border:0;color:#fff;padding:21px 20px;min-height:132px;position:relative;overflow:hidden}
-#homeMetrics>.card:first-child:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff18;border-radius:50%;right:-42px;top:-65px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff05;pointer-events:none}
-#homeMetrics>.card:first-child .metric-label,#homeMetrics>.card:first-child .metric-foot{color:#c6d2e2}
-#homeMetrics>.card:first-child .metric-value{font-size:34px;color:#f2d58f}
-#homeMetrics>.card:not(:first-child){min-height:100px;padding:14px}
-#homeMetrics>.card:not(:first-child) .metric-value{font-size:22px}
-.grid2{gap:12px}.section{margin-top:13px}
-.sectionhead{gap:10px;margin-bottom:12px}
-.sectionhead h2,.card h2{font-size:14px;letter-spacing:-.2px}
-.pill{border-radius:999px;background:#f1f4f8;color:#7c899d;padding:6px 10px;font-size:9px;letter-spacing:1px}
-.quickgrid{gap:9px}.quick{min-height:72px;border:1px solid #e8edf3;border-radius:16px;background:#fff;padding:12px;box-shadow:0 3px 12px #14284506;gap:10px}
-.quickicon{width:40px;height:40px;flex:0 0 40px;border-radius:13px;font-size:20px}
-.quick b{font-size:11px}.quick small{font-size:9px;color:#8995a7}
-.budgetline{padding:12px 0}.budgetname{font-size:11px}.budgetnum{font-size:10px}
-.chart{height:155px}.chartbars i{width:10px}
-.txrow{padding:12px 0;grid-template-columns:40px minmax(0,1fr) auto;gap:10px}
-.txicon{width:38px;height:38px;border-radius:13px}.txname{font-size:11px}.txmeta{font-size:9px}.txamount{font-size:12px}
-.btn{border-radius:12px;padding:10px 13px;font-size:11px}
-.btn.primary{background:var(--navy);border-color:var(--navy);box-shadow:0 5px 12px #14284520}
-.field label{font-size:10px}.field input,.field select,.field textarea{border-radius:12px;padding:12px;font-size:13px}
-.categorygrid{gap:9px}.budgetitem{border-radius:15px;padding:12px}
-.tablewrap{border-radius:15px}table{font-size:10px}th,td{padding:11px}
-.notice{font-size:10px;padding:12px 14px;border-radius:14px}
-.bottomnav{min-height:68px;border-top:1px solid #e7ebf1;padding:7px 8px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 25px #17263d0a}
-.bottomnav button{font-size:9px;min-width:52px;padding:5px 4px}
-.bottomnav button b{font-size:20px;margin-bottom:3px}
-.bottomnav .plus{width:51px;height:49px;border-radius:16px;font-size:25px;box-shadow:0 7px 18px #14284530}
-.modal{border-radius:24px;padding:20px}.amountbox{border-radius:16px;padding:13px}
-@media(max-width:759px){
- .main{padding:17px 14px}.header{padding-left:16px;padding-right:16px}
- .pagehead{align-items:flex-start;flex-direction:column}.title{font-size:25px}
- .picker{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,1fr) 42px}
- .picker select,.picker input{width:100%;min-width:0}
- #homeMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- #homeMetrics>.card:first-child{grid-column:1/-1;min-height:126px}
- #homeMetrics>.card:not(:first-child){min-height:96px;padding:13px}
- .cards{gap:9px}.card{padding:15px;border-radius:19px}
- .grid2{grid-template-columns:1fr;gap:10px}
- .quickgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .quick{padding:11px;min-height:70px}
- .categorygrid{grid-template-columns:1fr}
- .bottomnav button{min-width:48px}
-}
-@media(min-width:760px){
- #homeMetrics{grid-template-columns:repeat(4,minmax(0,1fr))}
- #homeMetrics>.card:first-child{grid-column:span 2}
- .main{padding:26px}
-}
-
-</style>
- <link rel="stylesheet" href="./stark-redesign.css">
+<link rel="stylesheet" href="./stark.css">
+<title>STARK Financial OS 3.0</title>
 </head>
 <body>
-<div class="app">
-<header class="header">
- <div class="headrow"><div class="brand"><div class="logo">S</div><div><b>STARK</b><small>FINANCIAL OS · 5.0</small></div></div><div class="head-actions"><button class="headbtn" onclick="openPage('settings')">⚙ ตั้งค่า</button></div></div>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">S</span><div><b>STARK</b><small>FINANCIAL OS 3.0</small></div></div>
+  <button class="icon-btn" id="themeBtn" aria-label="เปลี่ยนธีม">◐</button>
 </header>
-<div class="searchwrap"><div class="searchbox"><span>⌕</span><input id="globalSearch" type="search" placeholder="ค้นหารายการ หมวดหมู่ หรือจำนวนเงิน..." oninput="globalSearch(this.value)"><button onclick="clearSearch()" aria-label="ล้างคำค้น">×</button></div></div>
-<nav class="desktopnav" id="desktopnav"></nav>
-<main class="main">
-<section class="page active" id="home">
- <div class="pagehead"><div><div class="eyebrow">FINANCIAL OVERVIEW</div><div class="title">ภาพรวมการเงิน</div><div class="subtitle">เห็นสถานะสำคัญได้ในหน้าเดียว</div></div><div class="picker"><button class="iconbtn" onclick="shiftMonth('dash',-1)">‹</button><select id="dashMonth" onchange="renderAll()"></select><input id="dashYear" type="number" min="1900" max="9999" onchange="renderAll()"><button class="iconbtn" onclick="shiftMonth('dash',1)">›</button></div></div>
- <div id="openingAlert"></div><div class="cards" id="homeMetrics"></div>
- <div class="card section"><div class="sectionhead"><div><h2>เพิ่มรายการอย่างรวดเร็ว</h2><div class="subtitle">เลือกประเภทเพื่อบันทึกทันที</div></div><span class="pill">QUICK ADD</span></div><div class="quickgrid">
- <button class="quick" onclick="openTransaction('expense')"><span class="quickicon">−</span><span><b>รายจ่าย</b><small>เงินสด / บัตร</small></span></button>
- <button class="quick income" onclick="openTransaction('income')"><span class="quickicon">＋</span><span><b>รายรับ</b><small>เงินโอน / อื่น ๆ</small></span></button>
- <button class="quick payment" onclick="openTransaction('payment')"><span class="quickicon">↗</span><span><b>จ่ายบัตร</b><small>ลดหนี้บัตร</small></span></button>
- <button class="quick invest" onclick="openTransaction('invest')"><span class="quickicon">◎</span><span><b>ออม / ลงทุน</b><small>แยกจากค่าใช้จ่าย</small></span></button>
- </div></div>
- <div class="grid2 section"><div class="card"><div class="sectionhead"><div><h2>งบประมาณเดือนนี้</h2><div class="subtitle">ยอดจริงเทียบกับแผน</div></div><button class="btn" onclick="openPage('plan')">ดูแผน →</button></div><div id="homeBudget"></div></div><div class="card"><div class="sectionhead"><div><h2>เงินสดและบัตรเครดิต</h2><div class="subtitle">กระทบยอดจากรายการ</div></div><span class="pill">ACTUAL</span></div><div id="homeCash"></div></div></div>
- <div class="grid2 section"><div class="card"><div class="sectionhead"><h2>รายรับ / รายจ่าย 12 เดือน</h2><span class="pill">ACTUAL</span></div><div id="homeChart"></div></div><div class="card"><div class="sectionhead"><h2>รายการล่าสุด</h2><button class="btn" onclick="openPage('activity')">ดูทั้งหมด →</button></div><div id="homeRecent"></div></div></div>
- <div class="card section"><div class="sectionhead"><h2>STARK Data Check</h2><span class="pill">VALIDATION</span></div><div id="insights"></div></div>
-</section>
-<section class="page" id="activity">
- <div class="pagehead"><div><div class="eyebrow">TRANSACTION SEARCH</div><div class="title">รายการธุรกรรม</div><div class="subtitle" id="searchStatus">ค้นหาและตรวจสอบรายการย้อนหลัง</div></div><button class="btn primary" onclick="openTransaction()">＋ เพิ่มรายการ</button></div>
- <div class="card"><div class="toolbar"><select id="txMonth" onchange="renderActivity()"></select><input id="txYear" type="number" min="1900" max="9999" style="width:76px" onchange="renderActivity()"><select id="txTypeFilter" onchange="renderActivity()"><option value="all">ทุกประเภท</option><option value="expense">รายจ่าย</option><option value="income">รายรับ</option><option value="payment">จ่ายบัตร</option><option value="invest">ออม/ลงทุน</option></select><button class="btn" onclick="resetActivityFilter()">ล้างตัวกรอง</button></div><div class="list section" id="activityList"></div></div>
-</section>
-<section class="page" id="plan">
- <div class="pagehead"><div><div class="eyebrow">BUDGET & FORECAST</div><div class="title">วางแผนงบประมาณ</div><div class="subtitle">งบตามหมวดจะเชื่อมกับรายการจริงอัตโนมัติ</div></div><div class="picker"><button class="iconbtn" onclick="shiftMonth('plan',-1)">‹</button><select id="planMonth" onchange="renderPlan()"></select><input id="planYear" type="number" min="1900" max="9999" onchange="renderPlan()"><button class="iconbtn" onclick="shiftMonth('plan',1)">›</button></div></div>
- <div class="cards" id="planMetrics"></div><div class="cards section" id="methodSummary"></div>
- <div class="notice">หลักการ: ตั้งงบรายจ่ายแยกตามหมวดและวิธีชำระ ไม่ต้องกรอกยอดใช้จริงซ้ำ หากมีแถว “Cash Budget / Credit Card Budget” ในข้อมูลเดิม แถวนั้นจะเป็นยอดรวม override ของช่องทางเดียวกัน ไม่บวกซ้ำกับหมวดย่อย</div>
- <div class="card section"><div class="sectionhead"><div><h2>รายรับที่คาดว่าจะได้รับ</h2><div class="subtitle">เงินเดือนและรายรับอื่น</div></div><div class="toolbar"><button class="btn" onclick="copyPreviousPlan()">คัดลอกจากเดือนก่อน</button><button class="btn" onclick="addPlanCategory('income')">＋ เพิ่ม</button></div></div><div class="categorygrid" id="incomePlan"></div></div>
- <div class="card section"><div class="sectionhead"><div><h2>งบรายจ่าย</h2><div class="subtitle">กำหนดวงเงินและช่องทางชำระ</div></div><button class="btn" onclick="addPlanCategory('expense')">＋ เพิ่มหมวด</button></div><div class="categorygrid" id="expensePlan"></div></div>
- <div class="card section"><div class="sectionhead"><div><h2>ออมและลงทุน</h2><div class="subtitle">แยกจากค่าใช้จ่ายเพื่อการบริโภค</div></div><button class="btn" onclick="addPlanCategory('invest')">＋ เพิ่ม</button></div><div class="categorygrid" id="investPlan"></div></div>
- <div class="card section"><div class="sectionhead"><div><h2>แผนชำระบัตรเครดิต</h2><span class="pill">CASH OUTFLOW</span></div></div><div class="field" style="max-width:280px"><label>จำนวนเงินที่คาดว่าจะชำระเดือนนี้ (บาท)</label><input id="plannedCardPayment" type="number" min="0" step="0.01" inputmode="decimal" onchange="saveCardPaymentPlan(this.value)" placeholder="0.00"></div></div>
- <div class="card section"><div class="sectionhead"><div><h2>ประมาณการเงินสดและบัตร 12 เดือน</h2><div class="subtitle">เริ่มจากยอดตั้งต้น/ยอดยกมาที่ทราบ และแยกส่วนที่ยังไม่ทราบ</div></div><span class="pill">FORECAST</span></div><div class="tablewrap"><table><thead><tr><th>เดือน</th><th class="right">รายรับแผน</th><th class="right">รายจ่ายแผน</th><th class="right">ออม/ลงทุน</th><th class="right">เงินเหลือตามแผน</th><th class="right">จ่ายบัตร</th><th class="right">เงินสดปลายเดือน</th><th class="right">หนี้บัตร</th><th>ข้อมูล</th></tr></thead><tbody id="forecastRows"></tbody></table></div><div class="small muted" style="margin-top:8px">Forecast เป็นประมาณการจากแผนและยอดจริงที่บันทึก ไม่ใช่ยอดเงินจริงของอนาคต</div></div>
-</section>
-<section class="page" id="assets">
- <div class="pagehead"><div><div class="eyebrow">NET WORTH & GOALS</div><div class="title">สินทรัพย์และเป้าหมาย</div><div class="subtitle">มูลค่าที่ผู้ใช้บันทึกไว้ ณ วันที่อัปเดต</div></div><div class="toolbar"><button class="btn" onclick="openAssetEditor('asset')">＋ สินทรัพย์</button><button class="btn" onclick="openAssetEditor('debt')">＋ หนี้สิน</button></div></div>
- <div class="cards" id="assetMetrics"></div><div class="card section"><div class="sectionhead"><h2>สินทรัพย์และหนี้สิน</h2><span class="pill">EDITABLE</span></div><div id="assetList"></div></div>
- <div class="card section"><div class="sectionhead"><h2>เป้าหมายทางการเงิน</h2><button class="btn primary" onclick="openGoalEditor()">＋ เพิ่มเป้าหมาย</button></div><div id="goalList"></div></div>
-</section>
-<section class="page" id="settings">
- <div class="pagehead"><div><div class="eyebrow">DATA & SECURITY</div><div class="title">ตั้งค่าและความปลอดภัย</div><div class="subtitle">ข้อมูลเก็บใน Safari เครื่องนี้ ไม่ซิงก์ข้ามเครื่องอัตโนมัติ</div></div></div>
- <div id="storageStatus"></div>
- <div class="grid2"><div class="card"><h2>ยอดตั้งต้น</h2><p class="subtitle">กรอกยอด ณ จุดเริ่มต้นที่ใช้ติดตาม หากไม่ทราบให้เว้นว่าง ระบบจะไม่สมมติเป็นศูนย์</p><div class="field section"><label>เงินสด / เงินฝากตั้งต้น (บาท)</label><input id="baseCash" type="number" min="0" step="0.01" inputmode="decimal" onchange="setBaseBalance('baseCash',this.value)"></div><div class="field section"><label>หนี้บัตรเครดิตตั้งต้น (บาท)</label><input id="baseCard" type="number" min="0" step="0.01" inputmode="decimal" onchange="setBaseBalance('baseCard',this.value)"></div></div>
- <div class="card"><h2>สำรองและกู้คืนข้อมูล</h2><p class="subtitle">Export ข้อมูลก่อนเปลี่ยนเวอร์ชันหรือย้ายอุปกรณ์ทุกครั้ง</p><button class="btn primary block section" onclick="exportBackup()">ดาวน์โหลด Backup JSON</button><div class="field section"><label>เลือกไฟล์ Backup</label><input type="file" id="restoreFile" accept=".json,application/json"></div><button class="btn block section" onclick="importBackup()">ตรวจสอบและ Restore</button></div></div>
- <div class="card section"><div class="sectionhead"><h2>ตรวจสอบระบบ (UAT Self-test)</h2><button class="btn gold" onclick="runSelfTests()">เริ่มทดสอบ</button></div><div id="uatResults" class="small muted">ทดสอบสูตรบัญชี การยกยอดข้ามเดือน Forecast และ Backup validation ได้จากปุ่มนี้</div></div>
- <div class="card section"><h2>หลักการคำนวณ</h2><div class="row"><span>รายจ่ายเงินสด / โอน</span><b>ลดเงินสดทันที</b></div><div class="row"><span>รูดบัตรเครดิต</span><b>เพิ่มค่าใช้จ่ายและหนี้บัตร ไม่ลดเงินสด</b></div><div class="row"><span>ชำระบัตรเครดิต</span><b>ลดเงินสดและหนี้บัตร ไม่บันทึกรายจ่ายซ้ำ</b></div><div class="row"><span>ออมและลงทุน</span><b>ลดเงินสด แยกจากค่าใช้จ่ายบริโภค</b></div><div class="row"><span>เงินสดปลายเดือน</span><b>เงินสดยกมา + รายรับ − เงินสดจ่าย − ชำระบัตร − ลงทุน</b></div><div class="row"><span>หนี้บัตรปลายเดือน</span><b>หนี้ยกมา + รูดบัตร − ชำระบัตร</b></div></div>
- <div class="notice">การอัปเดตนี้คง Local Storage key เดิม (stark_command_v3) และโครงสร้างข้อมูล v3 เพื่อให้ Safari เดิมอ่านข้อมูลต่อได้ แต่ควร Export Backup ก่อนอัปโหลดทุกครั้ง</div><button class="btn danger section" onclick="resetApp()">ล้างข้อมูลในอุปกรณ์นี้</button>
-</section>
-</main>
-<nav class="bottomnav" id="bottomnav">
- <button data-page="home" class="active" onclick="openPage('home')"><b>⌂</b>ภาพรวม</button>
- <button data-page="activity" onclick="openPage('activity')"><b>☷</b>รายการ</button>
- <button class="plus" onclick="openTransaction()" aria-label="เพิ่มรายการ">＋</button>
- <button data-page="plan" onclick="openPage('plan')"><b>▤</b>แผน</button>
- <button data-page="assets" onclick="openPage('assets')"><b>◫</b>ทรัพย์สิน</button>
-</nav>
-</div>
+<main class="app">
+  <section class="page active" id="homePage">
+    <div class="page-head"><div><p class="eyebrow" id="monthLabel">MONTHLY OVERVIEW</p><h1>ภาพรวมการเงิน</h1></div><input id="monthPick" type="month" aria-label="เลือกเดือน"></div>
+    <div class="hero-card"><div class="eyebrow light">NET CASH FLOW</div><div class="hero-number" id="netFlow">฿0</div><div class="hero-foot" id="heroFoot">รายรับจริง − รายจ่ายเงินสด/บัญชี − ชำระบัตร − ออมลงทุน</div></div>
+    <div class="metric-grid">
+      <article class="metric"><span>รายรับจริง</span><b id="incomeTotal">฿0</b></article>
+      <article class="metric"><span>รายจ่ายรวม</span><b id="expenseTotal">฿0</b></article>
+      <article class="metric"><span>ใช้เงินสด / บัญชี</span><b id="cashActual">฿0</b></article>
+      <article class="metric"><span>ใช้บัตรเครดิต</span><b id="cardActual">฿0</b></article>
+    </div>
+    <section class="panel"><div class="section-head"><div><h2>งบประมาณคงเหลือ</h2><p>เทียบแผนกับรายการ ACTUAL ของเดือนนี้</p></div><button class="text-btn" data-go="budgetPage">ดูงบทั้งหมด →</button></div>
+      <div class="budget-line"><div><span>Cash / Bank</span><b id="cashRemain">฿0</b></div><div class="track"><i id="cashBar"></i></div></div>
+      <div class="budget-line"><div><span>Credit Card</span><b id="cardRemain">฿0</b></div><div class="track blue"><i id="cardBar"></i></div></div>
+    </section>
+    <section class="panel"><div class="section-head"><h2>รายการล่าสุด</h2><button class="text-btn" data-go="activityPage">ทั้งหมด →</button></div><div id="recentList" class="list"></div></section>
+  </section>
 
-<div class="modalback" id="txModal" onclick="if(event.target===this)closeModal('txModal')"><div class="modal">
- <div class="modalhead"><h2 id="txTitle">บันทึกรายการ</h2><button class="close" onclick="closeModal('txModal')">×</button></div>
- <div class="typepick"><button data-txtype="expense" onclick="setTxType('expense')">− รายจ่าย</button><button data-txtype="income" onclick="setTxType('income')">＋ รายรับ</button><button data-txtype="payment" onclick="setTxType('payment')">↗ จ่ายบัตร</button><button data-txtype="invest" onclick="setTxType('invest')">◎ ออม/ลงทุน</button></div>
- <div class="amountbox"><label>จำนวนเงิน (บาท)</label><input id="txAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00"></div>
- <div class="formgrid"><div class="field wide" id="txCategoryField"><label>หมวดหมู่</label><select id="txCategory"></select></div><div class="field" id="txMethodField"><label>วิธีชำระ</label><select id="txMethod"><option value="cash">เงินสด / โอน / เดบิต</option><option value="card">บัตรเครดิต</option></select></div><div class="field"><label>วันที่</label><input id="txDate" type="date"></div><div class="field wide"><label>รายละเอียด (ไม่บังคับ)</label><input id="txNote" placeholder="ร้านค้า / เงินเดือน / หมายเหตุ"></div></div>
- <div class="modalactions"><button class="btn" onclick="saveTransaction(true)">บันทึกและเพิ่มต่อ</button><button class="btn primary" onclick="saveTransaction(false)">บันทึกรายการ</button></div><input type="hidden" id="txId">
-</div></div>
-<div class="modalback" id="editorModal" onclick="if(event.target===this)closeModal('editorModal')"><div class="modal">
- <div class="modalhead"><h2 id="editorTitle">แก้ไขข้อมูล</h2><button class="close" onclick="closeModal('editorModal')">×</button></div><div class="formgrid" id="editorFields"></div><div class="modalactions"><button class="btn" onclick="closeModal('editorModal')">ยกเลิก</button><button class="btn primary" onclick="submitEditor()">บันทึก</button></div>
-</div></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>
-'use strict';
-const $=id=>document.getElementById(id);
-const STORAGE='stark_command_v3';
-const MONTHS=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-const DEFAULT_CATS={income:['เงินเดือน','รายรับอื่น'],expense:['ประกันชีวิต','ประกันรถ','มือถือ/อินเทอร์เน็ต','อินเทอร์เน็ตบ้าน','Netflix/Subscriptions','Fitness','ครอบครัว','อาหาร/ค่าใช้จ่ายประจำวัน','เดินทาง/น้ำมัน','ช้อปปิ้ง','ของใช้ในบ้าน','ค่าน้ำ/ไฟ','ค่ารักษา/สุขภาพ','อื่น ๆ'],invest:['ออม/ลงทุน']};
-const today=new Date();
-const localDate=()=>`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0};
-const validAmount=v=>v!==''&&v!==null&&v!==undefined&&Number.isFinite(Number(v))&&Number(v)>=0;
-const fmt=v=>'฿'+num(v).toLocaleString('th-TH',{maximumFractionDigits:2});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const attr=esc;
-const mk=(y,m)=>`${y}-${String(m+1).padStart(2,'0')}`;
-const uid=()=>globalThis.crypto?.randomUUID?crypto.randomUUID():`stark-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-const validDate=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')))return false;const [y,m,d]=s.split('-').map(Number);const dt=new Date(y,m-1,d);return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d};
-function blankMonth(){return {incomePlan:DEFAULT_CATS.income.map(name=>({id:uid(),name,amount:''})),expensePlan:DEFAULT_CATS.expense.map(name=>({id:uid(),name,amount:'',method:'cash'})),investPlan:DEFAULT_CATS.invest.map(name=>({id:uid(),name,amount:''})),transactions:[],openingCash:null,openingCard:null,plannedCardPayment:'',note:''}}
-function emptyState(){return {version:3,settings:{baseCash:null,baseCard:null,baseCashSet:false,baseCardSet:false},months:{},assets:[],goals:[]}}
-function repairState(x){
- const s=emptyState();s.settings={...s.settings,...(x.settings||{})};s.assets=Array.isArray(x.assets)?x.assets:[];s.goals=Array.isArray(x.goals)?x.goals:[];
- for(const [key,raw] of Object.entries(x.months||{})){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(key)||!raw||typeof raw!=='object')continue;const d=blankMonth();for(const k of ['incomePlan','expensePlan','investPlan','transactions'])d[k]=Array.isArray(raw[k])?raw[k]:d[k];for(const k of ['openingCash','openingCard','plannedCardPayment','note'])if(raw[k]!==undefined)d[k]=raw[k];s.months[key]=d}
- if(s.settings.baseCashSet===undefined)s.settings.baseCashSet=s.settings.baseCash!==null&&s.settings.baseCash!==undefined&&Number(s.settings.baseCash)!==0;
- if(s.settings.baseCardSet===undefined)s.settings.baseCardSet=s.settings.baseCard!==null&&s.settings.baseCard!==undefined&&Number(s.settings.baseCard)!==0;
- return s;
-}
-function readState(){try{const raw=localStorage.getItem(STORAGE);if(!raw)return emptyState();const x=JSON.parse(raw);if(x?.version===3&&x.months&&typeof x.months==='object')return repairState(x);localStorage.setItem(STORAGE+'_recovery',raw);return emptyState()}catch(e){return emptyState()}}
-let state=readState(),txType='expense',editorAction=null,globalQuery='';
-function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));return true}catch(e){toast('บันทึกไม่สำเร็จ: พื้นที่จัดเก็บอาจเต็ม กรุณา Export Backup');return false}}
-function getMonth(y,m,create=true){const k=mk(y,m);if(!state.months[k]&&create)state.months[k]=blankMonth();return state.months[k]||null}
-function selected(prefix){let y=Math.max(1900,Math.min(9999,parseInt($(prefix+'Year').value,10)||today.getFullYear())),m=Math.max(0,Math.min(11,parseInt($(prefix+'Month').value,10)||0));return [y,m]}
-function fillMonths(id,value){$(id).innerHTML=MONTHS.map((x,i)=>`<option value="${i}" ${i===value?'selected':''}>${x}</option>`).join('')}
-function shiftMonth(prefix,delta){let [y,m]=selected(prefix),d=new Date(y,m+delta,1);$(prefix+'Year').value=d.getFullYear();$(prefix+'Month').value=d.getMonth();prefix==='dash'?renderAll():renderPlan()}
-function openPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='home')renderAll();if(id==='activity')renderActivity();if(id==='plan')renderPlan();if(id==='assets')renderAssets();if(id==='settings')renderSettings();window.scrollTo(0,0)}
-function closeModal(id){$(id).classList.remove('show')}
-function toast(s){const e=$('toast');e.textContent=s;e.style.display='block';clearTimeout(window.__starkToast);window.__starkToast=setTimeout(()=>e.style.display='none',2400)}
-function baseKnown(key){return state.settings[key+'Set']===true||(state.settings[key+'Set']===undefined&&state.settings[key]!==null&&state.settings[key]!==undefined&&Number(state.settings[key])!==0)}
-function latestPriorKey(y,m){const target=y*12+m;let best=null,bestIndex=-1;for(const key of Object.keys(state.months)){const z=/^(\d{4})-(\d{2})$/.exec(key);if(!z)continue;const index=Number(z[1])*12+Number(z[2])-1;if(index<target&&index>bestIndex){best=key;bestIndex=index}}return best}
-function actualTotals(y,m,seen=new Set()){
- const key=mk(y,m);if(seen.has(key))return emptyActual();seen.add(key);
- const d=state.months[key]||{transactions:[],openingCash:null,openingCard:null};const tx=Array.isArray(d.transactions)?d.transactions:[];
- const sum=fn=>tx.filter(fn).reduce((a,t)=>a+num(t.amount),0);
- const inc=sum(t=>t.type==='income'),cash=sum(t=>t.type==='expense'&&t.method!=='card'),card=sum(t=>t.type==='expense'&&t.method==='card'),payment=sum(t=>t.type==='payment'),invest=sum(t=>t.type==='invest');
- const prevKey=latestPriorKey(y,m);let prev=null;if(prevKey){const [py,pm]=prevKey.split('-').map(Number);prev=actualTotals(py,pm-1,seen)}
- const openCash=d.openingCash!==null&&d.openingCash!==undefined?num(d.openingCash):(prev?prev.closeCash:(baseKnown('baseCash')?num(state.settings.baseCash):null));
- const openCard=d.openingCard!==null&&d.openingCard!==undefined?num(d.openingCard):(prev?prev.cardBalance:(baseKnown('baseCard')?num(state.settings.baseCard):null));
- const closeCash=openCash===null?null:openCash+inc-cash-payment-invest;
- const cardBalance=openCard===null?null:openCard+card-payment;
- return {inc,cash,card,payment,invest,expense:cash+card,openCash,openCard,closeCash,cardBalance,cardDebt:cardBalance===null?null:Math.max(0,cardBalance),cardCredit:cardBalance===null?null:Math.max(0,-cardBalance),transactions:tx};
-}
-function emptyActual(){return {inc:0,cash:0,card:0,payment:0,invest:0,expense:0,openCash:null,openCard:null,closeCash:null,cardBalance:null,cardDebt:null,cardCredit:null,transactions:[]}}
-function bucketKind(name){const n=String(name||'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');if(['cash budget','cash plan','งบเงินสด','งบเงินสดรวม','เงินสด'].includes(n))return 'cash';if(['credit card budget','credit card plan','card budget','งบบัตรเครดิต','งบบัตร','บัตรเครดิต'].includes(n))return 'card';return null}
-function methodActuals(d){const tx=d.transactions||[];return {cash:tx.filter(t=>t.type==='expense'&&t.method!=='card').reduce((s,t)=>s+num(t.amount),0),card:tx.filter(t=>t.type==='expense'&&t.method==='card').reduce((s,t)=>s+num(t.amount),0)}}
-function planAmounts(d){const xs=d.expensePlan||[],cb=xs.find(x=>bucketKind(x.name)==='cash'),kb=xs.find(x=>bucketKind(x.name)==='card');const catCash=xs.filter(x=>!bucketKind(x.name)&&x.method!=='card').reduce((s,x)=>s+num(x.amount),0),catCard=xs.filter(x=>!bucketKind(x.name)&&x.method==='card').reduce((s,x)=>s+num(x.amount),0);return {cash:cb?num(cb.amount):catCash,card:kb?num(kb.amount):catCard,cashBucket:!!cb,cardBucket:!!kb}}
-function plannedTotals(d){const inc=(d.incomePlan||[]).reduce((s,x)=>s+num(x.amount),0),inv=(d.investPlan||[]).reduce((s,x)=>s+num(x.amount),0),m=planAmounts(d);return {inc,cash:m.cash,card:m.card,exp:m.cash+m.card,inv,cardPayment:num(d.plannedCardPayment),left:inc-m.cash-m.card-inv}}
-function transactionsForCategory(d,type,name){return (d.transactions||[]).filter(t=>t.type===type&&t.category===name).reduce((s,t)=>s+num(t.amount),0)}
-function actualForPlanItem(d,kind,item){if(kind!=='expense')return transactionsForCategory(d,kind,item.name);const bucket=bucketKind(item.name);if(bucket==='cash')return methodActuals(d).cash;if(bucket==='card')return methodActuals(d).card;return transactionsForCategory(d,'expense',item.name)}
-function projectedMonth(d,actual){
- const incPlan=(d.incomePlan||[]).reduce((s,x)=>s+num(x.amount),0),inc=Math.max(incPlan,actual.inc),invPlan=(d.investPlan||[]).reduce((s,x)=>s+num(x.amount),0),invest=Math.max(invPlan,actual.invest);
- let catCash=0,catCard=0;const names=new Set((d.expensePlan||[]).filter(x=>!bucketKind(x.name)).map(x=>x.name));
- for(const item of (d.expensePlan||[]).filter(x=>!bucketKind(x.name))){const rows=actual.transactions.filter(t=>t.type==='expense'&&t.category===item.name);const ac=rows.filter(t=>t.method!=='card').reduce((s,t)=>s+num(t.amount),0),ak=rows.filter(t=>t.method==='card').reduce((s,t)=>s+num(t.amount),0),remaining=Math.max(0,num(item.amount)-ac-ak);catCash+=ac+(item.method==='card'?0:remaining);catCard+=ak+(item.method==='card'?remaining:0)}
- for(const t of actual.transactions){if(t.type==='expense'&&!names.has(t.category)&&!bucketKind(t.category)){if(t.method==='card')catCard+=num(t.amount);else catCash+=num(t.amount)}}
- const buckets=planAmounts(d),ma=methodActuals(d),cash=buckets.cashBucket?Math.max(buckets.cash,ma.cash):catCash,card=buckets.cardBucket?Math.max(buckets.card,ma.card):catCard;
- return {inc,invest,cash,card,expense:cash+card,cardPayment:Math.max(actual.payment,num(d.plannedCardPayment)),planned:plannedTotals(d)};
-}
-function forecastYear(y){
- const first=actualTotals(y,0);let cashOpen=first.openCash,cardOpen=first.openCard,rows=[];
- for(let m=0;m<12;m++){const d=state.months[mk(y,m)]||blankMonth(),a=actualTotals(y,m),p=projectedMonth(d,a),cashClose=cashOpen===null?null:cashOpen+p.inc-p.cash-p.cardPayment-p.invest,cardBalance=cardOpen===null?null:cardOpen+p.card-p.cardPayment;
- rows.push({m,plan:p.planned,projection:p,payment:p.cardPayment,cashClose,cardClose:cardBalance===null?null:Math.max(0,cardBalance),cardCredit:cardBalance===null?null:Math.max(0,-cardBalance),hasActuals:a.transactions.length>0});cashOpen=cashClose;cardOpen=cardBalance}
- return rows;
-}
-function moneyMetric(label,value,foot='',tone=''){return `<div class="card"><div class="metric-label">${label}</div><div class="metric-value ${tone}">${typeof value==='string'?value:fmt(value)}</div><div class="metric-foot">${foot}</div></div>`}
-function balanceText(v){return v===null||v===undefined?'ยังไม่ทราบ':fmt(v)}
-function txRow(t,showActions=true){const ico={expense:'−',income:'＋',payment:'↗',invest:'◎'}[t.type]||'•',cls={expense:'',income:'inc',payment:'pay',invest:'inv'}[t.type]||'',tone=t.type==='income'?'green':t.type==='expense'?'red':'',sign=t.type==='income'?'+':'−',method=t.type==='expense'?(t.method==='card'?'บัตรเครดิต':'เงินสด / โอน'):t.type==='payment'?'ชำระบัตร':t.type==='invest'?'ออม / ลงทุน':'รายรับ';return `<div class="txrow"><div class="txicon ${cls}">${ico}</div><div><div class="txname">${esc(t.category||'รายการ')}</div><div class="txmeta">${esc(t.date)} · ${esc(t.note||method)}</div>${showActions?`<div class="txactions"><button class="btn" style="padding:3px 6px;font-size:8px" onclick="editTransaction('${attr(t.id)}')">แก้ไข</button><button class="btn danger" style="padding:3px 6px;font-size:8px" onclick="deleteTransaction('${attr(t.id)}')">ลบ</button></div>`:''}</div><div class="txamount ${tone}">${sign}${fmt(t.amount)}<div class="txmeta">${method}</div></div></div>`}
-function renderAll(){renderHome();renderActivity()}
-function renderHome(){
- const [y,m]=selected('dash'),d=state.months[mk(y,m)]||blankMonth(),a=actualTotals(y,m),p=plannedTotals(d);
- $('homeMetrics').innerHTML=moneyMetric('รายรับจริง',a.inc,'รายการที่บันทึกแล้ว','green')+moneyMetric('รายจ่ายจริง',a.exp,'เงินสด + บัตรเครดิต','red')+moneyMetric('งบรายจ่ายคงเหลือ',p.exp-a.exp,'งบตามแผน − รายจ่ายจริง',p.exp-a.exp<0?'red':'green')+moneyMetric('เงินสดปลายเดือน',balanceText(a.closeCash),a.closeCash===null?'ตั้งยอดตั้งต้นเพื่อคำนวณ':'รวมรายรับ เงินสดจ่าย ชำระบัตร และลงทุน',a.closeCash!==null&&a.closeCash<0?'red':'blue');
- $('openingAlert').innerHTML=a.openCash===null?'<div class="alert">ยังไม่ทราบยอดเงินสดตั้งต้น ระบบจึงไม่แสดงเงินสดปลายเดือนเป็นศูนย์โดยอัตโนมัติ ไปที่ ตั้งค่า เพื่อกรอกยอดตั้งต้น หรือเว้นว่างหากยังไม่ทราบ</div>':'';
- $('homeBudget').innerHTML=(d.expensePlan||[]).filter(x=>num(x.amount)>0||actualForPlanItem(d,'expense',x)>0).slice(0,7).map(x=>{const actual=actualForPlanItem(d,'expense',x),budget=num(x.amount),pct=budget?Math.min(100,actual/budget*100):0,over=budget>0&&actual>budget;return `<div class="budgetline"><div class="budgettop"><span class="budgetname">${esc(x.name)}</span><span class="budgetnum ${over?'red':''}">${fmt(actual)} / ${budget?fmt(budget):'ไม่ตั้งงบ'}</span></div><div class="bar"><i class="${over?'over':''}" style="width:${pct}%"></i></div></div>`}).join('')||'<div class="empty">ยังไม่มีงบประมาณที่กำหนด</div>';
- $('homeCash').innerHTML=`<div class="row"><span>เงินสดยกมา</span><strong>${balanceText(a.openCash)}</strong></div><div class="row"><span>รายรับจริง</span><strong class="green">+${fmt(a.inc)}</strong></div><div class="row"><span>รายจ่ายเงินสด</span><strong class="red">−${fmt(a.cash)}</strong></div><div class="row"><span>ชำระบัตรจริง</span><strong class="red">−${fmt(a.payment)}</strong></div><div class="row"><span>ออม / ลงทุนจริง</span><strong>−${fmt(a.invest)}</strong></div><div class="row"><span>เงินสดปลายเดือน</span><strong class="${a.closeCash!==null&&a.closeCash<0?'red':'blue'}">${balanceText(a.closeCash)}</strong></div><div class="row"><span>หนี้บัตรปลายเดือน</span><strong class="red">${balanceText(a.cardDebt)}</strong></div>${a.cardCredit>0?`<div class="row"><span>เครดิตคงเหลือในบัตร</span><strong class="green">${fmt(a.cardCredit)}</strong></div>`:''}`;
- const months=[];let max=1;for(let i=0;i<12;i++){const z=actualTotals(y,i);months.push(z);max=Math.max(max,z.inc,z.expense)}$('homeChart').innerHTML='<div class="chart">'+months.map((z,i)=>`<div class="chartcol"><div class="chartbars"><i class="gold" style="height:${Math.max(2,z.inc/max*95)}px"></i><i style="height:${Math.max(2,z.expense/max*95)}px"></i></div><div class="chartlabel">${MONTHS[i]}</div></div>`).join('')+'</div><div class="small muted" style="margin-top:6px">สีทอง = รายรับ · สีเทา = รายจ่าย</div>';
- $('homeRecent').innerHTML=d.transactions.slice().sort((x,z)=>String(z.date).localeCompare(String(x.date))).slice(0,4).map(t=>txRow(t,false)).join('')||'<div class="empty">ยังไม่มีรายการในเดือนนี้</div>';
- const checks=[];if(p.exp>0&&a.exp>p.exp)checks.push(`รายจ่ายเกินงบ ${fmt(a.exp-p.exp)}`);if(a.cardDebt>0)checks.push(`หนี้บัตรคงเหลือ ${fmt(a.cardDebt)} (ไม่ถูกนับซ้ำกับค่าใช้จ่าย)`);if(a.cardCredit>0)checks.push(`พบยอดชำระเกินหนี้บัตร ${fmt(a.cardCredit)} โปรดตรวจสอบรายการ`);if(a.closeCash!==null&&a.closeCash<0)checks.push('เงินสดปลายเดือนติดลบ โปรดตรวจสอบรายการและยอดตั้งต้น');if(!a.transactions.length)checks.push('ยังไม่มีธุรกรรมในเดือนนี้');$('insights').innerHTML=checks.map(x=>`<div class="row"><span>${esc(x)}</span><span class="pill">CHECK</span></div>`).join('')||'<div class="row"><span class="green">ไม่พบความผิดปกติจากกฎตรวจสอบพื้นฐาน</span><span class="pill">OK</span></div>';
-}
-function openTransaction(type='expense',id=null){
- let t=null;if(id){for(const d of Object.values(state.months)){const found=d.transactions.find(x=>x.id===id);if(found){t=found;break}}}
- txType=t?.type||type;$('txId').value=t?.id||'';$('txAmount').value=t?.amount??'';$('txDate').value=t?.date||localDate();$('txNote').value=t?.note||'';$('txMethod').value=t?.method||'cash';setTxType(txType,t?.category||'');$('txModal').classList.add('show');setTimeout(()=>$('txAmount').focus(),80);
-}
-function setTxType(type,category=''){txType=type;document.querySelectorAll('[data-txtype]').forEach(b=>b.classList.toggle('active',b.dataset.txtype===type));$('txTitle').textContent=({expense:'บันทึกรายจ่าย',income:'บันทึกรายรับ',payment:'บันทึกการชำระบัตร',invest:'บันทึกออม / ลงทุน'})[type];$('txMethodField').style.display=type==='expense'?'flex':'none';$('txCategoryField').style.display=type==='payment'?'none':'flex';const key=type==='income'?'incomePlan':type==='invest'?'investPlan':'expensePlan';const all=Object.values(state.months).flatMap(d=>(d[key]||[]).map(x=>x.name));const names=[...new Set([...DEFAULT_CATS[type==='income'?'income':type==='invest'?'invest':'expense'],...all,...(category?[category]:[])])];$('txCategory').innerHTML=names.map(n=>`<option value="${attr(n)}">${esc(n)}</option>`).join('');if(category)$('txCategory').value=category}
-function saveTransaction(keepOpen=false){
- const amount=Number($('txAmount').value),date=$('txDate').value,id=$('txId').value;if(!Number.isFinite(amount)||amount<=0){toast('กรุณากรอกจำนวนเงินมากกว่า 0');$('txAmount').focus();return}if(!validDate(date)){toast('วันที่ไม่ถูกต้อง');return}
- const [y,month]=date.split('-').map(Number),category=txType==='payment'?'ชำระบัตรเครดิต':$('txCategory').value;if(!category){toast('กรุณาเลือกหมวดหมู่');return}
- if(id){for(const d of Object.values(state.months))d.transactions=d.transactions.filter(x=>x.id!==id)}
- const t={id:id||uid(),date,type:txType,amount,category,method:txType==='expense'?$('txMethod').value:'cash',note:$('txNote').value.trim()};getMonth(y,month-1).transactions.push(t);
- if(!save())return;$('dashYear').value=y;$('dashMonth').value=month-1;$('txYear').value=y;$('txMonth').value=month-1;renderAll();
- if(keepOpen){$('txAmount').value='';$('txNote').value='';$('txId').value='';$('txDate').value=date;$('txAmount').focus();toast('บันทึกแล้ว เพิ่มรายการต่อได้')}else{closeModal('txModal');toast(id?'แก้ไขรายการแล้ว':'บันทึกรายการแล้ว')}
-}
-function editTransaction(id){openTransaction('expense',id)}
-function deleteTransaction(id){if(!confirm('ลบรายการนี้หรือไม่?'))return;for(const d of Object.values(state.months))d.transactions=d.transactions.filter(t=>t.id!==id);if(save()){renderAll();toast('ลบรายการแล้ว')}}
-function globalSearch(value){globalQuery=value.trim().toLowerCase();if(globalQuery){openPage('activity');$('txSearchStatus')?.remove();renderActivity()}}
-function clearSearch(){$('globalSearch').value='';globalQuery='';renderActivity()}
-function resetActivityFilter(){$('globalSearch').value='';globalQuery='';$('txTypeFilter').value='all';$('txSearch')?.remove();renderActivity()}
-function renderActivity(){
- const [y,m]=[$('txYear').value?Number($('txYear').value):today.getFullYear(),Number($('txMonth').value)||0],type=$('txTypeFilter').value;
- let xs=[];for(const [key,d] of Object.entries(state.months)){for(const t of d.transactions||[]){if((!globalQuery||`${t.category} ${t.note} ${t.date} ${t.amount} ${t.type}`.toLowerCase().includes(globalQuery))&&(globalQuery||(key===mk(y,m)))&&(type==='all'||t.type===type))xs.push(t)}}
- xs.sort((a,b)=>String(b.date).localeCompare(String(a.date)));$('searchStatus').textContent=globalQuery?`ผลการค้นหาทุกเดือน: “${esc(globalQuery)}” (${xs.length} รายการ)`:`รายการ ${MONTHS[m]} ${y} · ${xs.length} รายการ`;$('activityList').innerHTML=xs.map(t=>txRow(t,true)).join('')||'<div class="empty">ไม่พบรายการที่ตรงกับเงื่อนไข</div>';
-}
-function planItemHTML(kind,item,index,d){const act=actualForPlanItem(d,kind,item),amount=item.amount??'',set=amount!==''&&amount!==null,budget=num(amount),rem=budget-act,over=set&&act>budget;return `<div class="budgetitem"><div class="budgetitemhead"><input class="budgetitemname" value="${attr(item.name)}" onchange="editPlanItem('${kind}',${index},'name',this.value)" aria-label="ชื่อหมวด"><input class="budgetinput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="งบ ฿" value="${attr(amount)}" onchange="editPlanItem('${kind}',${index},'amount',this.value)"></div>${kind==='expense'?`<div style="margin-top:5px"><select style="font-size:9px;border:1px solid var(--line);border-radius:8px;padding:5px" onchange="editPlanItem('${kind}',${index},'method',this.value)"><option value="cash" ${item.method!=='card'?'selected':''}>เงินสด / โอน</option><option value="card" ${item.method==='card'?'selected':''}>บัตรเครดิต</option></select></div>`:''}<div class="budgetmeta"><span>ใช้จริง ${fmt(act)}</span><span class="${over?'red':''}">${set?`${rem<0?'เกินงบ':'คงเหลือ'} ${fmt(Math.abs(rem))}`:'ไม่ตั้งงบ'}</span></div><div class="bar"><i class="${over?'over':''}" style="width:${set&&budget>0?Math.min(100,act/budget*100):0}%"></i></div><div style="display:flex;justify-content:flex-end;margin-top:5px"><button class="btn danger" style="padding:3px 6px;font-size:8px" onclick="removePlanItem('${kind}',${index})">ลบหมวด</button></div></div>`}
-function renderPlan(){
- const [y,m]=selected('plan'),d=state.months[mk(y,m)]||blankMonth(),p=plannedTotals(d),ma=methodActuals(d);
- $('planMetrics').innerHTML=moneyMetric('รายรับตามแผน',p.inc,'ประมาณการรายรับ','green')+moneyMetric('งบรายจ่ายรวม',p.exp,'Cash + Card · ไม่บวกซ้ำ','red')+moneyMetric('ออม / ลงทุน',p.inv,'แยกจากรายจ่าย','blue')+moneyMetric('เงินเหลือตามแผน',p.left,'รายรับ − รายจ่าย − ออมลงทุน',p.left<0?'red':'green');
- $('methodSummary').innerHTML=`<div class="card"><div class="metric-label">CASH BUDGET</div><div class="metric-value">${fmt(p.cash)}</div><div class="metric-foot">ใช้จริง ${fmt(ma.cash)} · ${p.cash-ma.cash<0?'เกิน': 'เหลือ'} ${fmt(Math.abs(p.cash-ma.cash))}</div></div><div class="card"><div class="metric-label">CREDIT CARD BUDGET</div><div class="metric-value">${fmt(p.card)}</div><div class="metric-foot">ใช้จริง ${fmt(ma.card)} · ${p.card-ma.card<0?'เกิน':'เหลือ'} ${fmt(Math.abs(p.card-ma.card))}</div></div>`;
- $('incomePlan').innerHTML=d.incomePlan.map((x,i)=>planItemHTML('income',x,i,d)).join('')||'<div class="empty">ยังไม่มีหมวดรายรับ</div>';$('expensePlan').innerHTML=d.expensePlan.map((x,i)=>planItemHTML('expense',x,i,d)).join('')||'<div class="empty">ยังไม่มีหมวดรายจ่าย</div>';$('investPlan').innerHTML=d.investPlan.map((x,i)=>planItemHTML('invest',x,i,d)).join('')||'<div class="empty">ยังไม่มีหมวดออม/ลงทุน</div>';$('plannedCardPayment').value=d.plannedCardPayment??'';
- $('forecastRows').innerHTML=forecastYear(y).map(x=>`<tr><td>${MONTHS[x.m]} ${y}</td><td class="right">${fmt(x.plan.inc)}</td><td class="right">${fmt(x.plan.exp)}</td><td class="right">${fmt(x.plan.inv)}</td><td class="right ${x.plan.left<0?'red':'green'}">${fmt(x.plan.left)}</td><td class="right">${fmt(x.payment)}</td><td class="right">${balanceText(x.cashClose)}</td><td class="right">${balanceText(x.cardClose)}</td><td>${x.hasActuals?'มี Actual':'Plan / ไม่มีรายการ'}</td></tr>`).join('');
-}
-function editPlanItem(kind,i,field,value){const [y,m]=selected('plan'),d=getMonth(y,m),arr=d[kind+'Plan'];if(!arr[i])return;const old=arr[i].name;if(field==='name'){const name=String(value).trim(),norm=name.toLowerCase();if(!name||arr.some((x,j)=>j!==i&&String(x.name).trim().toLowerCase()===norm)){toast('ชื่อหมวดต้องไม่ว่างและห้ามซ้ำ');renderPlan();return}arr[i].name=name;const type=kind==='income'?'income':kind==='invest'?'invest':'expense';d.transactions.forEach(t=>{if(t.type===type&&t.category===old)t.category=name})}else if(field==='amount'){if(value!==''&&(!Number.isFinite(Number(value))||Number(value)<0)){toast('จำนวนเงินต้องเป็นศูนย์หรือมากกว่า');renderPlan();return}arr[i].amount=value}else arr[i][field]=value;if(save()){renderPlan();renderAll()}}
-function addPlanCategory(kind){showEditor('เพิ่มหมวดแผน',[{key:'name',label:'ชื่อหมวด',type:'text',required:true},{key:'amount',label:'จำนวนเงิน (เว้นว่างได้)',type:'number',value:''},{key:'method',label:'วิธีชำระ',type:'select',options:[['cash','เงินสด / โอน'],['card','บัตรเครดิต']],value:'cash'}],v=>{const [y,m]=selected('plan'),d=getMonth(y,m),arr=d[kind+'Plan'];if(arr.some(x=>x.name.trim().toLowerCase()===v.name.trim().toLowerCase())){toast('มีชื่อหมวดนี้แล้ว');return}const item={id:uid(),name:v.name.trim(),amount:v.amount};if(kind==='expense')item.method=v.method;arr.push(item);if(save()){renderPlan();toast('เพิ่มหมวดแล้ว')}})}
-function removePlanItem(kind,i){const [y,m]=selected('plan');getMonth(y,m)[kind+'Plan'].splice(i,1);if(save())renderPlan()}
-function copyPreviousPlan(){const [y,m]=selected('plan'),dt=new Date(y,m-1,1),prev=state.months[mk(dt.getFullYear(),dt.getMonth())];if(!prev){toast('ไม่พบแผนเดือนก่อน');return}if(!confirm('คัดลอกเฉพาะแผนจากเดือนก่อนหรือไม่? รายการจริงจะไม่ถูกคัดลอก'))return;const d=getMonth(y,m);for(const k of ['incomePlan','expensePlan','investPlan'])d[k]=JSON.parse(JSON.stringify(prev[k]));if(save()){renderPlan();toast('คัดลอกแผนแล้ว')}}
-function saveCardPaymentPlan(value){if(value!==''&&(!Number.isFinite(Number(value))||Number(value)<0)){toast('จำนวนเงินไม่ถูกต้อง');return}const [y,m]=selected('plan');getMonth(y,m).plannedCardPayment=value;if(save())renderPlan()}
-function renderAssets(){const aa=state.assets.filter(x=>x.kind==='asset').reduce((s,x)=>s+num(x.value),0),dd=state.assets.filter(x=>x.kind==='debt').reduce((s,x)=>s+num(x.value),0);$('assetMetrics').innerHTML=moneyMetric('สินทรัพย์รวม',aa,'มูลค่าที่บันทึก','blue')+moneyMetric('หนี้สินรวม',dd,'ยอดคงค้าง','red')+moneyMetric('Net Worth ที่บันทึก',aa-dd,'สินทรัพย์ − หนี้สิน',(aa-dd)<0?'red':'green')+moneyMetric('จำนวนรายการ',state.assets.length,'รายการทรัพย์สิน / หนี้สิน','');$('assetList').innerHTML=state.assets.map(x=>`<div class="row"><div style="flex:1;min-width:0"><b>${esc(x.name)}</b><div class="small muted">${x.kind==='debt'?'หนี้สิน':'สินทรัพย์'} · ${esc(x.units||'')} · ${esc(x.date||'')}</div></div><div class="toolbar"><b class="${x.kind==='debt'?'red':''}">${fmt(x.value)}</b><button class="btn" onclick="openAssetEditor('${x.kind}','${attr(x.id)}')">แก้ไข</button><button class="btn danger" onclick="deleteAsset('${attr(x.id)}')">ลบ</button></div></div>`).join('')||'<div class="empty">ยังไม่มีข้อมูลสินทรัพย์</div>';
- const total=state.goals.reduce((s,g)=>s+num(g.target),0),saved=state.goals.reduce((s,g)=>s+num(g.saved),0);$('goalList').innerHTML=state.goals.map(g=>{const pct=g.target?Math.min(100,g.saved/g.target*100):0,rem=Math.max(0,g.target-g.saved),months=g.date?Math.max(1,Math.ceil((new Date(g.date+'T00:00:00')-new Date())/2629800000)):0;return `<div class="budgetline"><div class="budgettop"><b>${esc(g.name)}</b><b>${pct.toFixed(0)}%</b></div><div class="bar"><i style="width:${pct}%"></i></div><div class="budgettop" style="margin-top:6px"><span class="budgetnum">${fmt(g.saved)} / ${fmt(g.target)} · เหลือ ${fmt(rem)}</span><span class="toolbar"><button class="btn" onclick="openGoalEditor('${attr(g.id)}')">แก้ไข</button><button class="btn danger" onclick="deleteGoal('${attr(g.id)}')">ลบ</button></span></div>${g.date?`<div class="small muted">เป้าหมาย ${esc(g.date)} · เฉลี่ย ${fmt(rem/months)} / เดือน</div>`:''}</div>`}).join('')||'<div class="empty">ยังไม่มีเป้าหมายที่บันทึก</div>'}
-function openAssetEditor(kind,id=''){const item=id?state.assets.find(x=>x.id===id):null;showEditor(item?'แก้ไขรายการ':kind==='debt'?'เพิ่มหนี้สิน':'เพิ่มสินทรัพย์',[{key:'name',label:'ชื่อรายการ',type:'text',required:true,value:item?.name||''},{key:'kind',label:'ประเภท',type:'select',options:[['asset','สินทรัพย์'],['debt','หนี้สิน']],value:item?.kind||kind},{key:'value',label:'มูลค่าปัจจุบัน (บาท)',type:'number',value:item?.value??''},{key:'units',label:'จำนวนหน่วย / หมายเหตุ',type:'text',value:item?.units||''},{key:'date',label:'วันที่อัปเดต',type:'date',value:item?.date||localDate()}],v=>{if(!v.name.trim()||!validAmount(v.value)){toast('กรุณาตรวจสอบชื่อและมูลค่า');return}if(item)Object.assign(item,{...v,name:v.name.trim(),value:Number(v.value)});else state.assets.push({id:uid(),...v,name:v.name.trim(),value:Number(v.value)});if(save()){renderAssets();toast('บันทึกสินทรัพย์แล้ว')}})}
-function deleteAsset(id){if(!confirm('ลบรายการนี้หรือไม่?'))return;state.assets=state.assets.filter(x=>x.id!==id);if(save())renderAssets()}
-function openGoalEditor(id=''){const g=id?state.goals.find(x=>x.id===id):null;showEditor(g?'แก้ไขเป้าหมาย':'เพิ่มเป้าหมาย',[{key:'name',label:'ชื่อเป้าหมาย',type:'text',required:true,value:g?.name||''},{key:'target',label:'จำนวนเงินเป้าหมาย (บาท)',type:'number',value:g?.target??''},{key:'saved',label:'สะสมแล้ว (บาท)',type:'number',value:g?.saved??''},{key:'date',label:'วันที่ต้องการบรรลุ',type:'date',value:g?.date||''}],v=>{if(!v.name.trim()||!validAmount(v.target)||!validAmount(v.saved)){toast('กรุณาตรวจสอบข้อมูลเป้าหมาย');return}const obj={name:v.name.trim(),target:Number(v.target),saved:Number(v.saved),date:v.date};if(g)Object.assign(g,obj);else state.goals.push({id:uid(),...obj});if(save()){renderAssets();toast('บันทึกเป้าหมายแล้ว')}})}
-function deleteGoal(id){if(!confirm('ลบเป้าหมายนี้หรือไม่?'))return;state.goals=state.goals.filter(x=>x.id!==id);if(save())renderAssets()}
-function showEditor(title,fields,callback){$('editorTitle').textContent=title;editorAction=callback;$('editorFields').innerHTML=fields.map(f=>{const v=f.value??'';if(f.type==='select')return `<div class="field ${f.wide?'wide':''}"><label>${esc(f.label)}</label><select id="ed_${f.key}">${f.options.map(o=>`<option value="${attr(o[0])}" ${o[0]===v?'selected':''}>${esc(o[1])}</option>`).join('')}</select></div>`;return `<div class="field ${f.wide?'wide':''}"><label>${esc(f.label)}</label><input id="ed_${f.key}" type="${f.type||'text'}" value="${attr(v)}" ${f.required?'required':''} ${f.type==='number'?'min="0" step="0.01"':''}></div>`}).join('');$('editorModal').classList.add('show')}
-function submitEditor(){if(!editorAction)return;const vals={};let bad=null;$('editorFields').querySelectorAll('input,select').forEach(el=>{vals[el.id.slice(3)]=el.value;if(!el.checkValidity()&&!bad)bad=el});if(bad){bad.reportValidity();return}const cb=editorAction;editorAction=null;closeModal('editorModal');cb(vals)}
-function setBaseBalance(key,value){if(value!==''&&(!Number.isFinite(Number(value))||Number(value)<0)){toast('ยอดตั้งต้นต้องเป็นศูนย์หรือมากกว่า');renderSettings();return}state.settings[key]=value===''?null:Number(value);state.settings[key+'Set']=value!=='';if(save()){renderSettings();renderAll();toast(value===''?'ล้างยอดตั้งต้นแล้ว':'บันทึกยอดตั้งต้นแล้ว')}}
-function renderSettings(){$('baseCash').value=baseKnown('baseCash')?state.settings.baseCash:'';$('baseCard').value=baseKnown('baseCard')?state.settings.baseCard:'';$('storageStatus').innerHTML=`<div class="notice">Storage: ${localStorage.getItem(STORAGE)!==null?'พบข้อมูล STARK ในเครื่องนี้':'ยังไม่พบข้อมูลเดิม'} · เวอร์ชันข้อมูล v3 · Key: ${STORAGE}</div>`}
-function exportBackup(){const blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString(),appVersion:'4.1'},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`STARK-Backup-${localDate()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);toast('สร้าง Backup แล้ว')}
-function validateBackup(x){
- const errors=[];if(!x||typeof x!=='object'||Array.isArray(x))return {ok:false,errors:['รูปแบบไฟล์ต้องเป็น JSON object']};
- if(x.version!==3)errors.push('ไม่ใช่ข้อมูล STARK schema v3');if(!x.settings||typeof x.settings!=='object'||Array.isArray(x.settings))errors.push('ไม่พบ settings ที่ถูกต้อง');if(!x.months||typeof x.months!=='object'||Array.isArray(x.months))errors.push('months ต้องเป็น object');if(!Array.isArray(x.assets))errors.push('assets ต้องเป็น array');if(!Array.isArray(x.goals))errors.push('goals ต้องเป็น array');if(errors.length)return {ok:false,errors};
- for(const k of ['baseCash','baseCard'])if(x.settings[k]!==undefined&&x.settings[k]!==null&&!validAmount(x.settings[k]))errors.push(`settings.${k} ไม่ถูกต้อง`);
- const ids=new Set(),types=['expense','income','payment','invest'];
- for(const [key,d] of Object.entries(x.months)){if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(key)){errors.push(`คีย์เดือน ${key} ไม่ถูกต้อง`);continue}if(!d||typeof d!=='object'||Array.isArray(d)){errors.push(`ข้อมูลเดือน ${key} ไม่ถูกต้อง`);continue}
-  for(const field of ['incomePlan','expensePlan','investPlan','transactions'])if(d[field]!==undefined&&!Array.isArray(d[field]))errors.push(`${key}.${field} ต้องเป็น array`);
-  for(const field of ['incomePlan','expensePlan','investPlan'])for(const p of d[field]||[]){if(!p||typeof p.name!=='string'||!p.name.trim())errors.push(`${key}: พบชื่อหมวดว่าง`);if(p?.amount!==''&&p?.amount!==null&&p?.amount!==undefined&&!validAmount(p.amount))errors.push(`${key}: จำนวนเงินแผนไม่ถูกต้อง`);if(field==='expensePlan'&&p.method!==undefined&&!['cash','card'].includes(p.method))errors.push(`${key}: วิธีชำระในแผนไม่ถูกต้อง`)}
-  for(const field of ['openingCash','openingCard'])if(d[field]!==null&&d[field]!==undefined&&!validAmount(d[field]))errors.push(`${key}: ${field} ไม่ถูกต้อง`);if(d.plannedCardPayment!==undefined&&d.plannedCardPayment!==''&&!validAmount(d.plannedCardPayment))errors.push(`${key}: plannedCardPayment ไม่ถูกต้อง`);
-  for(const t of d.transactions||[]){if(!t||typeof t!=='object'||!types.includes(t.type)){errors.push(`${key}: ประเภทธุรกรรมไม่ถูกต้อง`);continue}if(typeof t.id!=='string'||!t.id.trim())errors.push(`${key}: ธุรกรรมไม่มี ID`);else if(ids.has(t.id))errors.push(`พบ Transaction ID ซ้ำ: ${t.id}`);else ids.add(t.id);if(!validDate(t.date))errors.push(`${key}: วันที่ธุรกรรมไม่ถูกต้อง`);else if(t.date.slice(0,7)!==key)errors.push(`${key}: วันที่ธุรกรรมไม่ตรงกับเดือนที่จัดเก็บ`);if(!Number.isFinite(Number(t.amount))||Number(t.amount)<=0)errors.push(`${key}: ยอดธุรกรรมต้องมากกว่า 0`);if(typeof t.category!=='string'||!t.category.trim())errors.push(`${key}: ไม่พบหมวดธุรกรรม`);if(t.type==='expense'&&!['cash','card'].includes(t.method))errors.push(`${key}: วิธีชำระรายจ่ายไม่ถูกต้อง`)}
- }
- for(const a of x.assets){if(!a||typeof a.name!=='string'||!a.name.trim()||!['asset','debt'].includes(a.kind)||!validAmount(a.value)||typeof a.id!=='string')errors.push('พบข้อมูลสินทรัพย์/หนี้สินไม่ถูกต้อง')}
- for(const g of x.goals){if(!g||typeof g.name!=='string'||!g.name.trim()||!validAmount(g.target)||!validAmount(g.saved)||typeof g.id!=='string'||(g.date&&!validDate(g.date)))errors.push('พบข้อมูลเป้าหมายไม่ถูกต้อง')}
- return {ok:errors.length===0,errors:errors.slice(0,30)};
-}
-function importBackup(){const f=$('restoreFile').files[0];if(!f){toast('กรุณาเลือกไฟล์ JSON');return}const reader=new FileReader();reader.onload=()=>{try{const x=JSON.parse(reader.result),v=validateBackup(x);if(!v.ok){alert('ไม่สามารถ Restore ได้:\\n• '+v.errors.join('\\n• '));return}if(!confirm('ตรวจสอบโครงสร้าง Backup ผ่านแล้ว\\nระบบจะดาวน์โหลดข้อมูลปัจจุบันเป็นไฟล์สำรองก่อน Restore\\nยืนยันดำเนินการหรือไม่?'))return;const snapshot={...state,exportedAt:new Date().toISOString(),appVersion:'4.1'};const blob=new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`STARK-Pre-Restore-${localDate()}.json`;a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);state=repairState(x);if(save())location.reload()},500)}catch(e){alert('อ่านไฟล์ไม่ได้: JSON เสียหายหรือไม่ถูกต้อง')}};reader.onerror=()=>toast('อ่านไฟล์ไม่สำเร็จ');reader.readAsText(f)}
-function resetApp(){if(!confirm('ยืนยันล้างข้อมูล STARK ในอุปกรณ์นี้? แนะนำ Export Backup ก่อน'))return;state=emptyState();if(save())location.reload()}
-function runSelfTests(){
- const original=state;let pass=0,fail=0,lines=[];const check=(name,condition,actual)=>{if(condition){pass++;lines.push(`<div class="row"><span>${esc(name)}</span><b class="green">PASS</b></div>`)}else{fail++;lines.push(`<div class="row"><span>${esc(name)} <small class="muted">${esc(String(actual??''))}</small></span><b class="red">FAIL</b></div>`)}};
- try{
-  state=emptyState();state.settings.baseCash=1000;state.settings.baseCashSet=true;state.settings.baseCard=400;state.settings.baseCardSet=true;
-  state.months['2026-01']={...blankMonth(),transactions:[{id:'a',date:'2026-01-10',type:'income',amount:300,category:'เงินเดือน',method:'cash'},{id:'b',date:'2026-01-11',type:'expense',amount:100,category:'อาหาร',method:'cash'},{id:'c',date:'2026-01-12',type:'expense',amount:200,category:'ของใช้',method:'card'},{id:'d',date:'2026-01-13',type:'payment',amount:50,category:'ชำระบัตรเครดิต',method:'cash'},{id:'e',date:'2026-01-14',type:'invest',amount:25,category:'กองทุน',method:'cash'}]};
-  state.months['2026-03']={...blankMonth(),transactions:[{id:'f',date:'2026-03-02',type:'expense',amount:30,category:'อาหาร',method:'cash'}]};
-  let jan=actualTotals(2026,0),mar=actualTotals(2026,2);
-  check('Cash closing formula',jan.closeCash===1125,jan.closeCash);check('Card liability formula',jan.cardDebt===550,jan.cardDebt);check('Carry-forward across missing February',mar.openCash===1125&&mar.closeCash===1095,`${mar.openCash}/${mar.closeCash}`);check('Carry-forward card balance across gap',mar.openCard===550&&mar.cardDebt===550,`${mar.openCard}/${mar.cardDebt}`);const fc=forecastYear(2026);check('Forecast carries balances across missing months',fc[0].cashClose===1125&&fc[2].cashClose===1095,`${fc[0].cashClose}/${fc[2].cashClose}`);
-  state=emptyState();state.settings.baseCard=100;state.settings.baseCardSet=true;state.months['2026-01']={...blankMonth(),transactions:[{id:'p',date:'2026-01-02',type:'payment',amount:130,category:'ชำระบัตรเครดิต',method:'cash'}]};let over=actualTotals(2026,0);check('Card overpayment credit',over.cardDebt===0&&over.cardCredit===30,`${over.cardDebt}/${over.cardCredit}`);
-  state=emptyState();let bd=blankMonth();bd.expensePlan=[{id:'1',name:'Cash Budget',amount:500,method:'cash'},{id:'2',name:'Credit Card Budget',amount:150,method:'card'},{id:'3',name:'อาหาร',amount:200,method:'cash'}];let totals=plannedTotals(bd);check('Cash/Card aggregate buckets do not double count category plans',totals.cash===500&&totals.card===150&&totals.exp===650,JSON.stringify(totals));bd.transactions=[{id:'q1',date:'2026-01-02',type:'expense',amount:600,category:'อาหาร',method:'cash'},{id:'q2',date:'2026-01-03',type:'expense',amount:100,category:'ร้านอื่น',method:'card'}];const projected=projectedMonth(bd,{...emptyActual(),transactions:bd.transactions,cash:600,card:100,inc:0,invest:0,payment:0});check('Forecast reconciles aggregate buckets and actual transactions',projected.cash===600&&projected.card===150&&projected.expense===750,JSON.stringify(projected));
-  state=emptyState();const unknown=actualTotals(2026,0);check('Unknown opening cash remains unknown',unknown.closeCash===null,unknown.closeCash);
-  const valid={version:3,settings:{baseCash:0,baseCashSet:true,baseCard:null,baseCardSet:false},months:{},assets:[],goals:[]};check('Valid empty backup accepted',validateBackup(valid).ok,validateBackup(valid).errors);const bad={...valid,months:{'2026-13':{transactions:[]}}};check('Invalid month key rejected',!validateBackup(bad).ok,validateBackup(bad).errors);
-  const dup={version:3,settings:{},assets:[],goals:[],months:{'2026-01':{transactions:[{id:'x',type:'income',date:'2026-01-01',amount:10,category:'A'},{id:'x',type:'income',date:'2026-01-02',amount:20,category:'B'}]}}};check('Duplicate transaction IDs rejected',!validateBackup(dup).ok,validateBackup(dup).errors);
- }catch(e){fail++;lines.push(`<div class="row"><span>Unexpected test error: ${esc(e.message)}</span><b class="red">FAIL</b></div>`)}finally{state=original}
- $('uatResults').innerHTML=`<div class="sectionhead"><b>${pass} PASS · ${fail} FAIL</b><span class="pill">LOCAL SELF-TEST</span></div>${lines.join('')}<div class="notice">ผลทดสอบสูตรใน JavaScript ภายในแอป ไม่ใช่การทดสอบ Safari ทุกเวอร์ชันหรือการตรวจข้อมูลจริงในอุปกรณ์</div>`;toast(`${pass} PASS · ${fail} FAIL`);return {pass,fail};
-}
-function init(){
- const nav=[['home','ภาพรวม','⌂'],['activity','รายการ','☷'],['plan','วางแผน','▤'],['assets','สินทรัพย์','◫'],['settings','ตั้งค่า','⚙']];$('desktopnav').innerHTML=nav.map(([id,name,icon])=>`<button data-page="${id}" onclick="openPage('${id}')">${icon} ${name}</button>`).join('');
- for(const id of ['dashMonth','txMonth','planMonth'])fillMonths(id,today.getMonth());for(const id of ['dashYear','txYear','planYear'])$(id).value=today.getFullYear();renderAll();renderPlan();renderAssets();renderSettings();
-}
-init();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
- <script src="./stark-redesign.js" defer></script>
-</body>
-</html>
+  <section class="page" id="activityPage">
+    <div class="page-head"><div><p class="eyebrow">TRANSACTION LEDGER</p><h1>รายการ</h1></div><button class="primary-btn" id="addBtn">＋ เพิ่มรายการ</button></div>
+    <div class="filter-row"><input id="searchInput" placeholder="ค้นหารายการ / หมวดหมู่"><select id="typeFilter"><option value="all">ทุกประเภท</option><option value="income">รายรับ</option><option value="expense">รายจ่าย</option><option value="payment">ชำระบัตร</option><option value="saving">ออม / ลงทุน</option><option value="transfer">โอนเงิน</option></select><select id="statusFilter"><option value="all">ทุกสถานะ</option><option>ACTUAL</option><option>PENDING</option><option>TEST</option><option>VOID</option></select></div>
+    <div class="panel"><div id="transactionList" class="list"></div></div>
+  </section>
+
+  <section class="page" id="budgetPage">
+    <div class="page-head"><div><p class="eyebrow">PLAN VS ACTUAL</p><h1>งบประมาณ</h1></div><input id="budgetMonth" type="month"></div>
+    <div class="budget-panels">
+      <section class="panel channel-cash"><div class="section-head"><div><span class="channel-tag cash-tag">CASH / BANK</span><h2>งบเงินสด / บัญชี</h2><p>รายการที่จ่ายจากเงินสดหรือบัญชีธนาคาร</p></div><b id="cashBudgetSummary">฿0</b></div><div class="budget-line"><div><span>ใช้ไป</span><b id="cashUsedLabel">฿0</b></div><div class="track"><i id="cashBudgetBar"></i></div></div><div id="cashCategories" class="category-list"></div><button class="soft-btn" id="addCashBudget">＋ เพิ่มหมวดเงินสด / บัญชี</button></section>
+      <section class="panel channel-card"><div class="section-head"><div><span class="channel-tag card-tag">CREDIT CARD</span><h2>งบบัตรเครดิต</h2><p>รายการที่รูดบัตรเครดิตเท่านั้น</p></div><b id="cardBudgetSummary">฿0</b></div><div class="budget-line"><div><span>ใช้ไป</span><b id="cardUsedLabel">฿0</b></div><div class="track blue"><i id="cardBudgetBar"></i></div></div><div id="cardCategories" class="category-list"></div><button class="soft-btn" id="addCardBudget">＋ เพิ่มหมวดบัตรเครดิต</button></section>
+    </div>
+    <div class="note">การชำระบัตรเครดิตเป็นการลดหนี้บัตร ไม่ถูกนับเป็นรายจ่ายซ้ำอีกครั้ง</div>
+  </section>
+
+  <section class="page" id="assetsPage">
+    <div class="page-head"><div><p class="eyebrow">NET WORTH</p><h1>สินทรัพย์</h1></div><button class="primary-btn" id="addAsset">＋ เพิ่มข้อมูล</button></div>
+    <div class="metric-grid"><article class="metric"><span>สินทรัพย์รวม</span><b id="assetTotal">฿0</b></article><article class="metric"><span>หนี้สินรวม</span><b id="debtTotal">฿0</b></article><article class="metric wide"><span>Net Worth</span><b id="netWorth">฿0</b></article></div>
+    <section class="panel"><div id="assetList" class="list"></div></section>
+  </section>
+
+  <section class="page" id="settingsPage">
+    <div class="page-head"><div><p class="eyebrow">DATA & CONTROL</p><h1>ตั้งค่าและข้อมูล</h1></div></div>
+    <section class="panel"><h2>สำรองและกู้คืนข้อมูล</h2><p>ข้อมูลเก็บไว้ในเบราว์เซอร์ของอุปกรณ์นี้ โปรดสำรองข้อมูลเป็นระยะ</p><div class="button-stack"><button class="primary-btn full" id="exportBtn">ดาวน์โหลด Backup JSON</button><label class="soft-btn file-btn">นำเข้า Backup JSON<input id="importFile" type="file" accept="application/json"></label></div><p class="warning">การนำเข้า Backup จะแทนที่ข้อมูล STARK 3.0 ปัจจุบัน ควร Export ก่อนทุกครั้ง</p></section>
+    <section class="panel"><h2>พื้นที่จัดเก็บ</h2><p id="storageInfo" class="muted"></p><button class="danger-btn" id="resetBtn">ล้างข้อมูล STARK 3.0 ในอุปกรณ์นี้</button></section>
+    <section class="panel"><h2>กติกาการคำนวณ</h2><ul class="rules"><li>ACTUAL เท่านั้นที่รวมในยอดจริง</li><li>PENDING, TEST และ VOID ไม่รวมในยอดจริง</li><li>รายจ่ายบัตรเครดิตรวมใน Card Budget</li><li>การชำระบัตรไม่ใช่รายจ่ายซ้ำ</li><li>ออม/ลงทุนแยกจากรายจ่ายเพื่อการบริโภค</li></ul></section>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="เมนูหลัก">
+  <button class="tab active" data-page="homePage"><span>⌂</span><small>หน้าหลัก</small></button>
+  <button class="tab" data-page="activityPage"><span>≡</span><small>รายการ</small></button>
+  <button class="tab add-tab" id="navAdd"><span>＋</span><small>บันทึก</small></button>
+  <button class="tab" data-page="budgetPage"><span>▤</span><small>งบประมาณ</small></button>
+  <button class="tab" data-page="assetsPage"><span>◫</span><small>สินทรัพย์</small></button>
+</nav>
+
+<dialog id="txDialog" class="sheet">
+<form id="txForm" method="dialog">
+  <div class="sheet-head"><div><p class="eyebrow">NEW ENTRY</p><h2 id="dialogTitle">เพิ่มรายการ</h2></div><button type="button" class="icon-btn" id="closeDialog">✕</button></div>
+  <input type="hidden" id="txId">
+  <label>ประเภทรายการ<select id="txType"><option value="expense">รายจ่าย</option><option value="income">รายรับ</option><option value="payment">ชำระบัตรเครดิต</option><option value="saving">ออม / ลงทุน</option><option value="transfer">โอนเงิน</option></select></label>
+  <label>จำนวนเงิน (บาท)<input id="txAmount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="0.00"></label>
+  <div class="two-fields"><label>วันที่<input id="txDate" type="date" required></label><label>สถานะ<select id="txStatus"><option>ACTUAL</option><option>PENDING</option><option>TEST</option><option>VOID</option></select></label></div>
+  <label id="categoryWrap">หมวดหมู่<input id="txCategory" required placeholder="เช่น อาหาร / เดินทาง"></label>
+  <label id="methodWrap">ช่องทางชำระ<select id="txMethod"><option value="cash">เงินสด</option><option value="bank">บัญชีธนาคาร</option><option value="card">บัตรเครดิต</option></select></label>
+  <label>หมายเหตุ (ไม่บังคับ)<input id="txNote" placeholder="รายละเอียดเพิ่มเติม"></label>
+  <button class="primary-btn full submit-btn" type="submit">บันทึกรายการ</button>
+</form>
+</dialog>
+
+<dialog id="budgetDialog" class="sheet"><form id="budgetForm" method="dialog"><div class="sheet-head"><h2>เพิ่มงบประมาณ</h2><button type="button" class="icon-btn" id="closeBudget">✕</button></div><input type="hidden" id="budgetMethod"><label>ชื่อหมวด<input id="budgetName" required placeholder="เช่น อาหาร / เดินทาง"></label><label>วงเงิน (บาท)<input id="budgetAmount" type="number" min="0" step="0.01" inputmode="decimal" required></label><button class="primary-btn full" type="submit">บันทึกงบ</button></form></dialog>
+
+<dialog id="assetDialog" class="sheet"><form id="assetForm" method="dialog"><div class="sheet-head"><h2>เพิ่มสินทรัพย์ / หนี้สิน</h2><button type="button" class="icon-btn" id="closeAsset">✕</button></div><label>ประเภท<select id="assetKind"><option value="asset">สินทรัพย์</option><option value="debt">หนี้สิน</option></select></label><label>ชื่อรายการ<input id="assetName" required></label><label>มูลค่า (บาท)<input id="assetValue" type="number" min="0" step="0.01" required inputmode="decimal"></label><button class="primary-btn full" type="submit">บันทึก</button></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="./app.js" defer></script>
+</body></html>
